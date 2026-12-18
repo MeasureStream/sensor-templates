@@ -21,6 +21,9 @@ Template presenti:
   203  PressureSensorMS5837      pressure           pressure_ms5837.json
   204  AccelerometerLSM6DSM      acceleration       accelerometer_lsm6dsm.json
   205  GyroscopeLSM6DSM          angular_velocity   gyroscope_lsm6dsm.json
+  206  CO2SensorSCD30            co2_concentration  co2_scd30.json
+  207  TemperatureSensorSCD30    temperature        temperature_scd30.json
+  208  HumiditySensorSCD30       humidity           humidity_scd30.json
   301  FieldMetrologyWell_9142   temperature        fluke_9142.json   (campione)
 
 

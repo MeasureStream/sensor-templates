@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "2.2.0",
+  "usercomment_sv": "schemaVersion e' la versione dello SCHEMA del documento, distinta da templateVersion che e' la versione di questo modello.",
+  "usercomment_of": "uncalibrated: la MU 0009 trasmette un intero a 16 bit ottenuto dal float dello SCD30 con una scala fissa; il server applica la formula di calibration (lineare Ax+b) per tornare alla grandezza fisica.",
+  "outputFormat": "uncalibrated",
+  "usercomment_tv": "templateVersion e' la versione del Template a cui il dispositivo aderisce: un cambio di MAJOR significa codifica sul filo incompatibile.",
+  "templateVersion": "1.0.0",
+  "modelName": "TemperatureSensorSCD30",
+  "mpn": "SCD30",
+  "manufacturer": "Sensirion",
+  "datasheet": "https://sensirion.com/products/catalog/SCD30",
+  "templateId": 207,
+  "type": "thermometer",
+  "quantity": "temperature",
+  "usercomment_0": "Lo SCD30 produce CO2, temperatura e umidita' nella STESSA misura (comando 0x0300): i tre slot della MU 0009 condividono intervallo di misura, consumo e stato di guasto del modulo.",
+  "unit": "\\degreeCelsius",
+  "usercomment_1": "Valore trasmesso: x = (T + 40 degC) / 0,01 degC, intero a 16 bit (0 = -40 degC, 16500 = 125 degC).",
+  "elecUnit": "\\one",
+  "usercomment_2": "supportedMetrics: ordine canonico del protocollo v1.0; le metriche sono calcolate dalla MU sul valore grezzo (domain elec) e il server applica la formula.",
+  "supportedMetrics": [
+    {
+      "id": 1,
+      "name": "mean",
+      "class": "BASE",
+      "bytes": 2,
+      "encoding": "u16",
+      "domain": "elec",
+      "transform": "calibration",
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\degreeCelsius"
+    },
+    {
+      "id": 2,
+      "name": "variance",
+      "class": "BASE",
+      "bytes": 2,
+      "encoding": "u16",
+      "domain": "elec",
+      "transform": "variance",
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\degreeCelsius\\tothe{2}"
+    },
+    {
+      "id": 3,
+      "name": "max",
+      "class": "EXTENDED",
+      "bytes": 2,
+      "encoding": "u16",
+      "domain": "elec",
+      "transform": "calibration",
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\degreeCelsius"
+    },
+    {
+      "id": 4,
+      "name": "min",
+      "class": "EXTENDED",
+      "bytes": 2,
+      "encoding": "u16",
+      "domain": "elec",
+      "transform": "calibration",
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\degreeCelsius"
+    },
+    {
+      "id": 5,
+      "name": "integral",
+      "class": "EXTENDED",
+      "bytes": 4,
+      "encoding": "u32",
+      "domain": "elec",
+      "transform": "integral",
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\degreeCelsius\\second"
+    }
+  ],
+  "ranges": {
+    "phys": {
+      "min": -40.0,
+      "max": 125.0,
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\degreeCelsius",
+      "usercomment_phys": "Campo di misura della Interface Description SCD30 (tabella 4)."
+    },
+    "physROC": {
+      "min": 0.0,
+      "max": 165.0,
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\kelvin\\per\\second"
+    },
+    "elec": {
+      "min": 0.0,
+      "max": 16500.0,
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\one",
+      "adcBits": 16
+    },
+    "sampling": {
+      "min": 2.0,
+      "max": 172800.0,
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\second",
+      "usercomment_sampling": "min = 2 s: e' l'intervallo di misura piu' breve dello SCD30 (comando 0x4600, 2-1800 s). Un periodo piu' breve chiesto con la 0x21 viene servito a 2 s. max = 48 h, il piu' lungo che il protocollo sa codificare."
+    },
+    "threshold": {
+      "min": -40.0,
+      "max": 125.0,
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\degreeCelsius"
+    }
+  },
+  "properties": {
+    "responseTime": 10.0,
+    "responseTimeSiExp": 0,
+    "responseTimeSi": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "responseTimeDsi": "\\second",
+    "readingConsumption": 0.0,
+    "readingConsumptionSiExp": 0,
+    "readingConsumptionSi": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "readingConsumptionDsi": "\\coulomb",
+    "usercomment_props": "tau63 DA VERIFICARE sulla scheda tecnica. Consumo 0: e' dichiarato una volta sola nel template 206 (CO2), perche' la stessa misura dello SCD30 produce tutti e tre i valori."
+  },
+  "calibration": {
+    "type": "linear",
+    "usercomment_cal": "Taratura lineare Ax+b. Di fabbrica T = -40 + 0,01 x. Lo SCD30 si scalda da solo (circa 19 mA in misura continua) e la MU non imposta l'offset di temperatura del sensore (comando 0x5403): lo scostamento costante lo assorbe c[0] in taratura, purche' la taratura si faccia con lo stesso intervallo di misura usato in campo.",
+    "linear": "c[0] + c[1] * x",
+    "input": [
+      "x"
+    ],
+    "c": [
+      {
+        "id": 0,
+        "value": -40.0,
+        "siExp": 0,
+        "si": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "dsi": "\\degreeCelsius"
+      },
+      {
+        "id": 1,
+        "value": 0.01,
+        "siExp": 0,
+        "si": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "dsi": "\\degreeCelsius"
+      }
+    ]
+  },
+  "metrology": {
+    "usercomment_schema220": "mpe DA VERIFICARE sulla scheda tecnica: la Interface Description non da' l'accuratezza di temperatura. Il valore e' quello tipico dichiarato da Sensirion per lo SCD30 fra 0 e 50 degC, in caso peggiore; fuori da quell'intervallo non c'e' una specifica.",
+    "mpe": [
+      {
+        "min": 0.0,
+        "max": 50.0,
+        "value": 1.0,
+        "relative": false,
+        "dsi": "\\degreeCelsius"
+      }
+    ],
+    "influences": [],
+    "usercomment_typeA": "La varianza trasmessa di una temperatura ambiente e' soprattutto variabilita' del misurando: non entra come tipo A della media.",
+    "typeAFromVariance": false,
+    "requiresCalibration": true,
+    "evaluationFormula": "uB",
+    "requiredInputs": [],
+    "readingUncertainty": [
+      {
+        "varName": "resolution",
+        "value": 0.01,
+        "PDF": "uniform",
+        "description": "un LSB del valore trasmesso, in unita' fisiche"
+      },
+      {
+        "varName": "absUncertainty",
+        "value": 1.0,
+        "PDF": "uniform",
+        "description": "Caso peggiore fra 0 e 50 degC, da verificare"
+      },
+      {
+        "varName": "uB",
+        "value": 0.577,
+        "coverageFactor": 2.0,
+        "PDF": "normal",
+        "description": "absUncertainty/sqrt(3)"
+      }
+    ],
+    "calDate": 0,
+    "calPeriod": 365,
+    "certificateId": ""
+  }
+}

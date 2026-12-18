@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "2.1.0",
+  "usercomment_sv": "Modello di MU: dice quali sensori ci sono e in che ORDINE, perche' l'ordine degli slot e' l'ordine dei campi nei comandi di configurazione (0x21) e nei report dati (0x30). Cambiarlo dopo il rilascio rompe i dispositivi in campo, quindi e' congelato dal MAJOR di templateVersion.",
+  "kind": "mu",
+  "templateId": 9,
+  "usercomment_id": "templateId e' il codice del modello che la MU dichiara nella notifica di topologia: 9 = 0x0009, i 16 bit alti dell'Extended ID (MU_EXTENDED_ID 0x0009xxxx in main.c).",
+  "templateVersion": "0.1.0",
+  "usercomment_tv": "MAJOR 0 = sviluppo: il firmware e' nuovo e non ancora provato sulla scheda. Sul filo (0x31, 0x32) viaggia MU_TEMPLATE_VERSION di commands.h, oggi 0x00: va portato a 0x01 insieme alla pubblicazione della 1.0.0.",
+  "modelName": "MU-0009",
+  "type": "measurement_unit",
+  "properties": {
+    "hasFlash": true,
+    "usercomment_flash": "Flash SPI a bordo (CS su PA0): il firmware non la usa e la mette in deep power-down all'avvio.",
+    "maxSlots": 3,
+    "usercomment_slots": "MAX_MODULE_SENSORS del firmware (peripheral.h): tre slot, tutti dallo stesso SCD30.",
+    "mcu": "STM32WB30"
+  },
+  "usercomment_slots": "Ogni slot cita il template del sensore come coppia (templateId, MAJOR). index parte da 0, come le posizioni sul filo. I tre slot escono dalla stessa misura dello SCD30: il modulo misura all'MCD dei periodi degli slot attivi (minimo 2 s), e ogni slot prende una misura ogni N.",
+  "slots": [
+    {
+      "index": 0,
+      "sensor": {
+        "templateId": 206,
+        "major": 1
+      },
+      "label": "co2_concentration",
+      "channel": null
+    },
+    {
+      "index": 1,
+      "sensor": {
+        "templateId": 207,
+        "major": 1
+      },
+      "label": "temperature",
+      "channel": null
+    },
+    {
+      "index": 2,
+      "sensor": {
+        "templateId": 208,
+        "major": 1
+      },
+      "label": "humidity",
+      "channel": null
+    }
+  ]
+}

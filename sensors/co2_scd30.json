@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "2.2.0",
+  "usercomment_sv": "schemaVersion e' la versione dello SCHEMA del documento, distinta da templateVersion che e' la versione di questo modello.",
+  "usercomment_of": "uncalibrated: la MU 0009 trasmette un intero a 16 bit ottenuto dal float dello SCD30 con una scala fissa; il server applica la formula di calibration (lineare Ax+b) per tornare alla grandezza fisica.",
+  "outputFormat": "uncalibrated",
+  "usercomment_tv": "templateVersion e' la versione del Template a cui il dispositivo aderisce: un cambio di MAJOR significa codifica sul filo incompatibile.",
+  "templateVersion": "1.0.0",
+  "modelName": "CO2SensorSCD30",
+  "mpn": "SCD30",
+  "manufacturer": "Sensirion",
+  "datasheet": "https://sensirion.com/products/catalog/SCD30",
+  "templateId": 206,
+  "type": "ndir_gas_sensor",
+  "quantity": "co2_concentration",
+  "usercomment_0": "Lo SCD30 produce CO2, temperatura e umidita' nella STESSA misura (comando 0x0300): i tre slot della MU 0009 condividono intervallo di misura, consumo e stato di guasto del modulo.",
+  "unit": "\\ppm",
+  "usercomment_1": "elecUnit ed elec descrivono il valore TRASMESSO dalla MU: 1 LSB = 1 ppm, cioe' il float dello SCD30 arrotondato all'intero e saturato su 16 bit.",
+  "elecUnit": "\\one",
+  "usercomment_2": "supportedMetrics: ordine canonico del protocollo v1.0; le metriche sono calcolate dalla MU sul valore grezzo (domain elec) e il server applica la formula.",
+  "supportedMetrics": [
+    {
+      "id": 1,
+      "name": "mean",
+      "class": "BASE",
+      "bytes": 2,
+      "encoding": "u16",
+      "domain": "elec",
+      "transform": "calibration",
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\ppm"
+    },
+    {
+      "id": 2,
+      "name": "variance",
+      "class": "BASE",
+      "bytes": 2,
+      "encoding": "u16",
+      "domain": "elec",
+      "transform": "variance",
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\ppm\\tothe{2}"
+    },
+    {
+      "id": 3,
+      "name": "max",
+      "class": "EXTENDED",
+      "bytes": 2,
+      "encoding": "u16",
+      "domain": "elec",
+      "transform": "calibration",
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\ppm"
+    },
+    {
+      "id": 4,
+      "name": "min",
+      "class": "EXTENDED",
+      "bytes": 2,
+      "encoding": "u16",
+      "domain": "elec",
+      "transform": "calibration",
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\ppm"
+    },
+    {
+      "id": 5,
+      "name": "integral",
+      "class": "EXTENDED",
+      "bytes": 4,
+      "encoding": "u32",
+      "domain": "elec",
+      "transform": "integral",
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\ppm\\second"
+    }
+  ],
+  "ranges": {
+    "phys": {
+      "min": 0.0,
+      "max": 10000.0,
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\ppm",
+      "usercomment_phys": "Campo di misura della Interface Description SCD30 (tabella 4)."
+    },
+    "physROC": {
+      "min": 0.0,
+      "max": 10000.0,
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\ppm\\per\\second"
+    },
+    "elec": {
+      "min": 0.0,
+      "max": 10000.0,
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\one",
+      "adcBits": 16,
+      "usercomment_adcbits": "adcBits e' l'ampiezza del campo trasmesso nel report, non del sensore."
+    },
+    "sampling": {
+      "min": 2.0,
+      "max": 172800.0,
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\second",
+      "usercomment_sampling": "min = 2 s: e' l'intervallo di misura piu' breve dello SCD30 (comando 0x4600, 2-1800 s). Un periodo piu' breve chiesto con la 0x21 viene servito a 2 s. max = 48 h, il piu' lungo che il protocollo sa codificare."
+    },
+    "threshold": {
+      "min": 0.0,
+      "max": 10000.0,
+      "siExp": 0,
+      "si": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dsi": "\\ppm"
+    }
+  },
+  "properties": {
+    "responseTime": 20.0,
+    "responseTimeSiExp": 0,
+    "responseTimeSi": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "responseTimeDsi": "\\second",
+    "readingConsumption": 0.038,
+    "readingConsumptionSiExp": 0,
+    "readingConsumptionSi": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "readingConsumptionDsi": "\\coulomb",
+    "usercomment_props": "DA VERIFICARE sulla scheda tecnica dello SCD30 (non c'e' nella Interface Description): tau63 di 20 s e 19 mA medi a intervallo 2 s, cioe' 38 mC per misura. Il consumo del modulo e' dichiarato SOLO qui: temperatura e umidita' escono dalla stessa misura e dichiarano 0."
+  },
+  "calibration": {
+    "type": "linear",
+    "usercomment_cal": "Taratura lineare Ax+b: c[1] = A (ppm per LSB), c[0] = b (ppm). Di fabbrica 1 LSB = 1 ppm, quindi c = [0, 1]: la taratura in laboratorio sostituisce i due coefficienti.",
+    "linear": "c[0] + c[1] * x",
+    "input": [
+      "x"
+    ],
+    "c": [
+      {
+        "id": 0,
+        "value": 0.0,
+        "siExp": 0,
+        "si": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dsi": "\\ppm"
+      },
+      {
+        "id": 1,
+        "value": 1.0,
+        "siExp": 0,
+        "si": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dsi": "\\ppm"
+      }
+    ]
+  },
+  "metrology": {
+    "usercomment_schema220": "mpe dalla Interface Description: +-(30 ppm + 3 % del valore misurato). Lo schema non sa sommare una parte assoluta e una relativa, quindi la si dichiara a intervalli con il caso peggiore di ciascuno (estremo superiore). Sotto 400 ppm la specifica di accuratezza non e' garantita dal costruttore. La deriva non si dichiara: la MU non attiva l'ASC (auto-calibrazione) ne' usa l'FRC, quindi la deriva verra' dalle tarature ripetute. Lo SCD30 misura senza compensazione di pressione (argomento 0 del comando 0x0010): sopra o sotto 1013 mbar la taratura lineare ne assorbe la parte costante.",
+    "mpe": [
+      {
+        "min": 0.0,
+        "max": 1000.0,
+        "value": 60.0,
+        "relative": false,
+        "dsi": "\\ppm"
+      },
+      {
+        "min": 1000.0,
+        "max": 2000.0,
+        "value": 90.0,
+        "relative": false,
+        "dsi": "\\ppm"
+      },
+      {
+        "min": 2000.0,
+        "max": 5000.0,
+        "value": 180.0,
+        "relative": false,
+        "dsi": "\\ppm"
+      },
+      {
+        "min": 5000.0,
+        "max": 10000.0,
+        "value": 330.0,
+        "relative": false,
+        "dsi": "\\ppm"
+      }
+    ],
+    "influences": [],
+    "usercomment_typeA": "La varianza trasmessa della CO2 in un ambiente e' soprattutto variabilita' del misurando (persone, ricambi d'aria), non rumore del sensore: non entra come tipo A della media.",
+    "typeAFromVariance": false,
+    "requiresCalibration": true,
+    "evaluationFormula": "uB",
+    "requiredInputs": [],
+    "readingUncertainty": [
+      {
+        "varName": "resolution",
+        "value": 1.0,
+        "PDF": "uniform",
+        "description": "un LSB del valore trasmesso, in unita' fisiche"
+      },
+      {
+        "varName": "absUncertainty",
+        "value": 330.0,
+        "PDF": "uniform",
+        "description": "Caso peggiore +-(30 ppm + 3 %) a 10000 ppm"
+      },
+      {
+        "varName": "uB",
+        "value": 190.526,
+        "coverageFactor": 2.0,
+        "PDF": "normal",
+        "description": "absUncertainty/sqrt(3)"
+      }
+    ],
+    "calDate": 0,
+    "calPeriod": 365,
+    "certificateId": ""
+  }
+}
