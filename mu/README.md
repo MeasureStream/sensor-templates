@@ -12,6 +12,7 @@ dispositivi in campo. È congelato dal MAJOR di `templateVersion`, che viaggia s
 |---|---|---|---|
 | `mu_0001.json` | 1 (0x0001) | 0.1.0 | accelerazione (compatibilità), pressione, umidità, NTC |
 | `mu_0003.json` | 3 (0x0003) | 0.1.0 | accelerazione X/Y/Z, velocità angolare X/Y/Z |
+| `mu_0009.json` | 9 (0x0009) | 0.1.0 | CO₂, temperatura, umidità (tutti dallo SCD30) |
 | `mu_0064.json` | 100 (0x0064) | 0.1.0 | accelerazione, temperatura |
 
 Lo 0x0001 è in MAJOR 0 perché descrive la MU **com'è ora**, non come dovrà essere: il
@@ -20,6 +21,11 @@ firmware attuale trasmette ancora un canale di accelerometro in posizione 0 che 
 sposterebbe di uno le posizioni di tutti gli altri. Quando il firmware perderà quello slot
 si pubblica la 1.0.0 con i soli pressione, umidità e NTC — e sarà un MAJOR nuovo, non una
 MINOR. Il sei assi vero è lo 0x0003.
+
+Lo 0x0009 è in MAJOR 0 perché il firmware è nuovo e non è ancora stato provato sulla
+scheda. I tre slot escono dalla stessa misura dello SCD30: il modulo misura all'MCD dei
+periodi degli slot attivi (minimo 2 s, il limite del sensore) e ogni slot ne prende una
+ogni N. Alla 1.0.0 va portato a `0x01` anche `MU_TEMPLATE_VERSION` in `commands.h`.
 
 ## Com'è fatto uno slot
 
